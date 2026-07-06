@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using WebApplication2.Helper;
+using WebApplication2.Managers;
 using System.Web.Http;
 
 namespace WebApplication2.Controllers
@@ -9,14 +9,20 @@ namespace WebApplication2.Controllers
   [RoutePrefix("api/inquiry")]
   public class InquiryController : ApiController  
     {
-    DbHelper db = new DbHelper();
+    private readonly InquiryManager _manager;
+
+    public InquiryController()
+    {
+        _manager = new InquiryManager();
+    }
+
     [HttpPost]
     [Route("getInquiries")]
     public IHttpActionResult getInquiries(Dictionary<string, object> filters)
     {
       try
       {
-        DataTable dt = db.ExecuteProcedure("GetStudentInquiries", filters);
+        DataTable dt = _manager.GetInquiries(filters);
         return Ok(dt);
       }
       catch (Exception ex)
@@ -30,7 +36,7 @@ namespace WebApplication2.Controllers
     {
       try
       {
-        DataTable dt = db.ExecuteProcedure("SaveStudentInquiry", filters);
+        DataTable dt = _manager.SaveInquiry(filters);
         return Ok(dt);
       }
       catch (Exception ex)

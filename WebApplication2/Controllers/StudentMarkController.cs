@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using WebApplication2.Helper;
+using WebApplication2.Managers;
 using System.Web.Http;
 
 namespace WebApplication2.Controllers
@@ -9,15 +9,21 @@ namespace WebApplication2.Controllers
     [RoutePrefix("api/StudentFee")]
     public class StudentFeeController : ApiController
     {
-        DbHelper db = new DbHelper();
+        private readonly StudentFeeManager _manager;
+
+        public StudentFeeController()
+        {
+            _manager = new StudentFeeManager();
+        }
+
         [HttpPost]
         [Route("GetAllStudentFees")]
         public IHttpActionResult GetAllStudentFees(Dictionary<string, object> filters)
         {
             try
             {
-                // Stored Procedure: GetAdmissions
-                DataTable dt = db.ExecuteProcedure("GetAllStudentFees", filters);
+                // Stored Procedure: GetAllStudentFees
+                DataTable dt = _manager.GetAllStudentFees(filters);
                 return Ok(dt);
             }
             catch (Exception ex)
@@ -26,15 +32,14 @@ namespace WebApplication2.Controllers
             }
         }
 
-        // SAVE Admission (Insert / Update)
+        // SAVE Student Fee (Insert / Update)
         [HttpPost]
         [Route("SaveStudentFee")]
         public IHttpActionResult SaveStudentFees(Dictionary<string, object> filters)
         {
             try
             {
-                // Stored Procedure: SaveAdmission
-                DataTable dt = db.ExecuteProcedure("SaveStudentFees", filters);
+                DataTable dt = _manager.SaveStudentFees(filters);
                 return Ok(dt);
             }
             catch (Exception ex)
@@ -42,8 +47,6 @@ namespace WebApplication2.Controllers
                 return InternalServerError(ex);
             }
         }
-
-
 
     }
 }

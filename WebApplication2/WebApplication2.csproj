@@ -121,6 +121,12 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Helper\DbHelper.cs" />
+    <Compile Include="Managers\AdmissionManager.cs" />
+    <Compile Include="Managers\InquiryManager.cs" />
+    <Compile Include="Managers\MasterManager.cs" />
+    <Compile Include="Managers\StudentFeeManager.cs" />
+    <Compile Include="Managers\StudentManager.cs" />
+    <Compile Include="Managers\StudentMarkManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

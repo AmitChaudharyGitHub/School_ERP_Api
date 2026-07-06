@@ -3,21 +3,26 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Web.Http;
-using WebApplication2.Helper;
+using WebApplication2.Managers;
 
 namespace WebApplication2.Controllers
 {
     [RoutePrefix("api/student")]
     public class StudentController : ApiController
     {
-        DbHelper db = new DbHelper();
+        private readonly StudentManager _manager;
+
+        public StudentController()
+        {
+            _manager = new StudentManager();
+        }
 
         // SAVE
         [HttpPost]
         [Route("save")]
         public IHttpActionResult Save(Dictionary<string, object> data)
         {
-            db.ExecuteNonQuery("spSaveStudent", data);
+            _manager.Save(data);
             return Ok("Saved Successfully");
         }
 
@@ -26,7 +31,7 @@ namespace WebApplication2.Controllers
         [Route("get")]
         public IHttpActionResult Get(Dictionary<string, object> filters)
         {
-            DataTable dt = db.ExecuteProcedure("spGetStudents", filters);
+            DataTable dt = _manager.Get(filters);
             return Ok(dt);
         }
 
@@ -42,7 +47,7 @@ namespace WebApplication2.Controllers
             try
             {
                 // Stored Procedure: GetAdmissions
-                DataTable dt = db.ExecuteProcedure("GetStudentProfileByStudentID", filters);
+                DataTable dt = _manager.GetStudentProfileByStudentID(studentId);
                 return Ok(dt);
             }
             catch (Exception ex)

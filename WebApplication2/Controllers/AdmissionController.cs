@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using WebApplication2.Helper;
+using WebApplication2.Managers;
 using System.Web.Http;
 
 namespace WebApplication2.Controllers
@@ -9,18 +9,27 @@ namespace WebApplication2.Controllers
   [RoutePrefix("api/admission")]
   public class AdmissionController : ApiController
     {
-    DbHelper db = new DbHelper();
+    private readonly AdmissionManager _manager;
+
+    public AdmissionController()
+    {
+        _manager = new AdmissionManager();
+    }
+
     [HttpPost]
     [Route("getAdmissions")]
     public IHttpActionResult GetAdmissions(Dictionary<string, object> filters)
     {
-      try
-      {
+            try
+            {
+                _manager.GetAdmissions(filters);
+                {
         // Stored Procedure: GetAdmissions
-        DataTable dt = db.ExecuteProcedure("GetAdmissions", filters);
+        DataTable dt = _manager.GetAdmissions(filters);
         return Ok(dt);
       }
-      catch (Exception ex)
+            }   
+            catch (Exception ex)
       {
         return InternalServerError(ex);
       }
@@ -34,7 +43,7 @@ namespace WebApplication2.Controllers
       try
       {
         // Stored Procedure: SaveAdmission
-        DataTable dt = db.ExecuteProcedure("SaveAdmission", filters);
+        DataTable dt = _manager.SaveAdmission(filters);
         return Ok(dt);
       }
       catch (Exception ex)
